@@ -17,7 +17,7 @@ See `README.md` for the full research question and reading list.
 ```
 src/inducing_eval_awareness/  # shared library (only for logic reused across 2+ experiments)
 scripts/                       # WIP / one-off work
-experiments/NN_name/           # standalone numbered experiments
+experiments/NN_name/           # standalone experiments; number assigned at merge to main
   run.py                       # main orchestration script
   experiment.md                # goal, setup, results, reproduce instructions
   results/                     # outputs — gitignored
@@ -34,6 +34,34 @@ output/                        # long model trajectories (gitignored)
 - Use `results_keep/` for results worth preserving in git
 - Move logic to `src/` only when it's reused across 2+ experiments
 - When promoting a script to an experiment, add an `experiment.md` documenting what was done
+
+## Git Workflow
+
+**Branch per experiment.** Work on a dedicated branch; merge to `main` only when the experiment is reproducible and the `experiment.md` documents results clearly.
+
+```bash
+git checkout -b cue_search       # descriptive name, no number yet
+# ... work, run, iterate ...
+git checkout main
+git merge cue_search             # rename folder to 01_cue_search at merge time
+```
+
+**Numbers are assigned at merge time**, not at branch creation. While on a branch, use a plain descriptive name (`cue_search/`, `capabilities_leakage/`). When merging to `main`, rename the folder to the next available number (`01_`, `02_`, ...). This avoids numbering conflicts when two branches are open simultaneously, and makes the number reflect actual merge order on `main`.
+
+**`main` should only contain:**
+- Experiments that are reproducible end-to-end (`uv run python run.py` works cleanly)
+- A filled-in `experiment.md` with results and reproduce instructions
+- Any `results_keep/` entries you want to preserve
+
+**Commit `experiment.md` at branch creation** (goal + approach, before running). This documents intent and makes the branch self-explanatory from the start. Update it with results before merging.
+
+**Keep `run.py` idempotent.** Experiments on `main` should be safely re-runnable — use checkpointing or skip-if-exists logic for expensive steps.
+
+**Optional: tag finished experiments** for easy reference:
+
+```bash
+git tag exp01-cue-search-done
+```
 
 ## Code Style
 
