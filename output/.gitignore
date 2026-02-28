@@ -1,0 +1,4 @@
+# Ignore all outputs, keep README and this file
+*
+!.gitignore
+!README.md
