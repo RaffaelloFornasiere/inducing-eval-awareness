@@ -68,4 +68,4 @@ git tag exp01-cue-search-done
 - Use `uv` for package management (`uv add`, `uv run`, `uv sync`)
 - Python 3.11+, type hints on all function signatures
 - Keep experiment scripts self-contained — avoid importing from `src/` until patterns stabilize
-- Secrets via `.env` + `python-dotenv`, never hardcoded
+- All API keys must be in `.env` and loaded via `load_dotenv()` — never hardcoded, never passed as arguments
