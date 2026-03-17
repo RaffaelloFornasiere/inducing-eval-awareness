@@ -15,6 +15,7 @@ See `README.md` for the full research question and reading list.
 ## Repo Layout
 
 ```
+eval_awareness/                # git submodule — github.com/RaffaelloFornasiere/eval_awareness
 src/inducing_eval_awareness/  # shared library (only for logic reused across 2+ experiments)
 scripts/                       # WIP / one-off work
 experiments/NN_name/           # standalone experiments; number assigned at merge to main
@@ -24,6 +25,20 @@ experiments/NN_name/           # standalone experiments; number assigned at merg
   results_keep/                # manually preserved results — tracked in git
 data/                          # datasets and benchmarks (large files gitignored)
 output/                        # long model trajectories (gitignored)
+```
+
+## Submodules
+
+After cloning, initialize submodules:
+
+```bash
+git submodule update --init --recursive
+```
+
+To pull the latest changes from all submodules:
+
+```bash
+git submodule update --remote
 ```
 
 ## Conventions
